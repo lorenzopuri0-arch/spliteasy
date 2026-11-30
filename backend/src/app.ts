@@ -1,6 +1,10 @@
 import express from 'express';
 import type { NextFunction, Request, Response } from 'express';
 import { authRouter } from './routes/auth';
+import { groupsRouter } from './routes/groups';
+import { requireAuth } from './middleware/auth';
+// ...
+
 
 export const app = express();
 
@@ -17,3 +21,5 @@ app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 app.use('/auth', authRouter);
+
+app.use('/groups', requireAuth, groupsRouter);

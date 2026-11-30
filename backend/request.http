@@ -23,3 +23,32 @@ Content-Type: application/json
 ### Elenco gruppi
 GET {{base}}/groups
 Authorization: Bearer {{login.response.body.token}}
+
+
+### Dettaglio gruppo (sostituisci 2 con l'id del tuo gruppo)
+GET {{base}}/groups/2
+Authorization: Bearer {{login.response.body.token}}
+
+### Aggiungi un membro per email
+POST {{base}}/groups/2/members
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "email": "anna@example.com" }
+
+### Registra un terzo utente
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "email": "luca@example.com", "name": "Luca", "password": "password123" }
+
+### Login come terzo utente
+# @name login2
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "luca@example.com", "password": "password123" }
+
+### Il terzo utente prova a leggere il gruppo (deve dare 404)
+GET {{base}}/groups/2
+Authorization: Bearer {{login2.response.body.token}}
